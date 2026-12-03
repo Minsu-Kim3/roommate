@@ -1,0 +1,145 @@
+@page
+@model RoomMate.Pages.Roommates.RequestsModel
+
+@{
+    ViewData["Title"] = "Roommate Requests";
+}
+
+<h2>Roommate Requests</h2>
+
+@if (!string.IsNullOrEmpty(Model.RequestMessage))
+{
+    <div class="alert alert-info">
+        @Model.RequestMessage
+    </div>
+}
+
+@if (Model.ConfirmedRoommate != null)
+{
+    <div class="alert alert-success mt-3">
+        <h4>Confirmed Roommate</h4>
+
+        <h5 class="fw-bold">
+            @Model.ConfirmedRoommate.Name
+        </h5>
+
+        <p class="text-muted">
+            @Model.ConfirmedRoommate.Email
+        </p>
+
+        <p class="mb-0">
+            You already have a confirmed roommate.
+            You cannot send new roommate requests.
+        </p>
+    </div>
+}
+
+<h3 class="mt-4">Received Requests</h3>
+
+@if (Model.ReceivedRequests.Count == 0)
+{
+    <p>No received requests.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var request in Model.ReceivedRequests)
+            {
+                <tr>
+                    <td>
+                        <strong>@request.Sender?.Name</strong>
+                        <div class="text-muted small">
+                            @request.Sender?.Email
+                        </div>
+                    </td>
+                    <td>@request.Status</td>
+                    <td>@request.CreatedAt.ToString("yyyy-MM-dd")</td>
+
+                    <td>
+                        @if (request.Status == RoomMate.Models.RequestStatus.Pending)
+                        {
+                            <form method="post"
+                                asp-page-handler="Accept"
+                                class="d-inline">
+
+                                <input type="hidden"
+                                    name="requestId"
+                                    value="@request.RequestId" />
+
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+                                    Accept
+                                </button>
+                            </form>
+
+                            <form method="post"
+                                asp-page-handler="Decline"
+                                class="d-inline">
+
+                                <input type="hidden"
+                                    name="requestId"
+                                    value="@request.RequestId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Decline
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span>Completed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h3 class="mt-4">Sent Requests</h3>
+
+@if (Model.SentRequests.Count == 0)
+{
+    <p>No sent requests.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>To</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var request in Model.SentRequests)
+            {
+                <tr>
+                    <td>
+                        <strong>@request.Receiver?.Name</strong>
+                        <div class="text-muted small">
+                            @request.Receiver?.Email
+                        </div>
+                    </td>
+                    <td>@request.Status</td>
+                    <td>@request.CreatedAt.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-page="/Roommates/Search" class="btn btn-secondary">
+    Back to Search
+</a>

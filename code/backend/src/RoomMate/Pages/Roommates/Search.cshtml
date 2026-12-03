@@ -7,6 +7,18 @@
 
 <h2>Find Roommates</h2>
 
+<a asp-page="/Roommates/Requests"
+   class="btn btn-outline-primary mb-3">
+    My Roommate Requests
+</a>
+
+@if (!string.IsNullOrEmpty(Model.RequestMessage))
+{
+    <div class="alert alert-info">
+        @Model.RequestMessage
+    </div>
+}
+
 @if (!Model.HasProfile)
 {
     <p>You need a profile before you can search for roommates.</p>
@@ -44,18 +56,34 @@ else
                     <th>Cleanliness</th>
                     <th>Noise Tolerance</th>
                     <th>Smoker</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var match in Model.Results)
                 {
                     <tr>
-                        <td>@match.Email</td>
+                        <td>
+                            <strong>@match.Name</strong>
+                            <div class="text-muted small">@match.Email</div>
+                        </td>
                         <td>@match.Score.ToString("0.#")%</td>
                         <td>@match.SleepSchedule</td>
                         <td>@match.Cleanliness</td>
                         <td>@match.NoiseTolerance</td>
                         <td>@(match.IsSmoker ? "Yes" : "No")</td>
+                        <td>
+                            <form method="post" asp-page-handler="SendRequest">
+                                <input type="hidden" name="receiverId"
+                                    value="@match.UserId" />
+
+                                <input type="hidden" asp-for="MinScore" />
+
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    Send Request
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                 }
             </tbody>

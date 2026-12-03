@@ -21,6 +21,11 @@ public class RegisterModel : PageModel
 
     [BindProperty]
     [Required]
+    [StringLength(100)]
+    public string Name { get; set; } = "";
+
+    [BindProperty]
+    [Required]
     [EmailAddress]
     public string Email { get; set; } = "";
 
@@ -51,6 +56,7 @@ public class RegisterModel : PageModel
         // Create user
         var user = new User
         {
+            Name = Name.Trim(),
             Email = Email.Trim().ToLowerInvariant()
         };
 
@@ -65,6 +71,7 @@ public class RegisterModel : PageModel
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+            new Claim(ClaimTypes.Name, user.Name),
             new Claim(ClaimTypes.Email, user.Email)
         };
 
