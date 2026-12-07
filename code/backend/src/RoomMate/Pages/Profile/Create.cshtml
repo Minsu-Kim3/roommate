@@ -5,23 +5,32 @@
 
 <form method="post">
 
-    <label>Sleep Schedule (1-5)</label>
-    <input asp-for="SleepSchedule" type="number" min="1" max="5" />
-    <span asp-validation-for="SleepSchedule"></span>
+    <div class="mb-3">
+        <label>Sleep Schedule (1-5)</label>
+        <input asp-for="SleepSchedule" type="number" min="1" max="5" />
+        <span asp-validation-for="SleepSchedule"></span>
+        <div class="form-text">
+            1 = Early bird, 3 = Flexible, 5 = Night owl
+        </div>
+    </div>
 
-    <br />
+    <div class="mb-3">
+        <label>Cleanliness (1-5)</label>
+        <input asp-for="Cleanliness" type="number" min="1" max="5" />
+        <span asp-validation-for="Cleanliness"></span>
+        <div class="form-text">
+            1 = Very messy, 3 = Average, 5 = Very clean
+        </div>
+    </div>
 
-    <label>Cleanliness (1-5)</label>
-    <input asp-for="Cleanliness" type="number" min="1" max="5" />
-    <span asp-validation-for="Cleanliness"></span>
-
-    <br />
-
-    <label>Noise Tolerance (1-5)</label>
-    <input asp-for="NoiseTolerance" type="number" min="1" max="5" />
-    <span asp-validation-for="NoiseTolerance"></span>
-
-    <br />
+    <div class="mb-3">
+        <label>Noise Tolerance (1-5)</label>
+        <input asp-for="NoiseTolerance" type="number" min="1" max="5" />
+        <span asp-validation-for="NoiseTolerance"></span>
+        <div class="form-text">
+            1 = Prefer quiet, 3 = Moderate, 5 = Comfortable with noise
+        </div>
+    </div>
 
     <label>Are you a smoker?</label>
     <select asp-for="IsSmoker">
