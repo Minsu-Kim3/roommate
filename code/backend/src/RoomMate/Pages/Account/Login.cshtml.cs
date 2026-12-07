@@ -78,6 +78,12 @@ public class LoginModel : PageModel
             new Claim(ClaimTypes.Email, user.Email)
         };
 
+        // Housing administrator gets the Admin role (FR-10)
+        if (user.Email == AdminSeed.AdminEmail)
+        {
+            claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+        }
+
         var identity = new ClaimsIdentity(
             claims,
             CookieAuthenticationDefaults.AuthenticationScheme

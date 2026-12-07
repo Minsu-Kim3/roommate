@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@inject RoomMate.Data.RoomMateDbContext Db
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -36,6 +37,29 @@
                                     Find Roommates
                                 </a>
                             </li>
+                                // FR-07: show how many roommate requests are waiting for this user
+                                int pendingCount = 0;
+                                if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out int navUserId))
+                                {
+                                    pendingCount = RoomMate.Models.RoommateRequest.CountPendingReceived(Db, navUserId);
+                                }
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Roommates/Requests">
+                                    Requests
+                                    @if (pendingCount > 0)
+                                    {
+                                        <span class="badge bg-danger">@pendingCount</span>
+                                    }
+                                </a>
+                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-page="/Admin/Pairs">
+                                        Confirmed Pairs
+                                    </a>
+                                </li>
+                            }
                         }
                     </ul>
 

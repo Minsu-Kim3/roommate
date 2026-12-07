@@ -40,6 +40,7 @@ using (var scope = app.Services.CreateScope())
     if (app.Environment.IsDevelopment())
     {
         DevSeed.AddSampleRoommates(db);
+        AdminSeed.AddAdmin(db);
     }
 }
 
