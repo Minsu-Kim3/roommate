@@ -12,7 +12,8 @@ public partial class Profile
         int cleanliness,
         int noiseTolerance,
         bool? isSmoker,
-        bool okWithSmoker = false)
+        bool okWithSmoker = false,
+        int? socialInteraction = null)
     {
         Profile profile = new Profile
         {
@@ -21,7 +22,8 @@ public partial class Profile
             Cleanliness = cleanliness,
             NoiseTolerance = noiseTolerance,
             IsSmoker = isSmoker,
-            OkWithSmoker = okWithSmoker
+            OkWithSmoker = okWithSmoker,
+            SocialInteraction = socialInteraction
         };
 
         // Validate ratings and required selections

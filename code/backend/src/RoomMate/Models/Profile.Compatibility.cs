@@ -14,6 +14,10 @@ public partial class Profile{
         if (IsSmoker == null){
             return false;
         }
+        //social interaction is optional, but if answered it has to be 1-5
+        if (SocialInteraction.HasValue && !InRange(SocialInteraction.Value)){
+            return false;
+        }
         return true;
     }
 
@@ -55,10 +59,17 @@ public partial class Profile{
         }
         //calculates the similarity scores of each profile preference and adds them up
         double total = 0;
+        int count = 0;
         total += Similarity(SleepSchedule, other.SleepSchedule);
         total += Similarity(Cleanliness, other.Cleanliness);
         total += Similarity(NoiseTolerance, other.NoiseTolerance);
-        return total / 3 * 100;
+        count += 3;
+        //social interaction only counts if both students answered it
+        if (SocialInteraction.HasValue && other.SocialInteraction.HasValue){
+            total += Similarity(SocialInteraction.Value, other.SocialInteraction.Value);
+            count++;
+        }
+        return total / count * 100;
     }
     //checks weather the rating is in range or not
     private static bool InRange(int v){

@@ -35,6 +35,10 @@ public class CreateModel : PageModel
     [BindProperty]
     public bool OkWithSmoker { get; set; }
 
+    [BindProperty]
+    [Range(1, 5)]
+    public int? SocialInteraction { get; set; }
+
     public IActionResult OnGet()
     {
         var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -89,7 +93,8 @@ public class CreateModel : PageModel
             Cleanliness,
             NoiseTolerance,
             IsSmoker,
-            OkWithSmoker
+            OkWithSmoker,
+            SocialInteraction
         );
     
         return RedirectToPage("/Index");

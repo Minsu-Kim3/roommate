@@ -41,6 +41,13 @@ public static class DatabaseSchemaUpdater
                 )
             ");
 
+            // Add SocialInteraction column to existing profile tables
+            if (!HasColumn(db, "Profiles", "SocialInteraction"))
+            {
+                db.Database.ExecuteSqlRaw(
+                    "ALTER TABLE Profiles ADD COLUMN SocialInteraction INTEGER NULL");
+            }
+
             // Create indexes for roommate requests
             db.Database.ExecuteSqlRaw(@"
                 CREATE INDEX IF NOT EXISTS IX_RoommateRequests_SenderId
@@ -77,6 +84,31 @@ public static class DatabaseSchemaUpdater
         {
             if (reader.GetString(1).Equals(
                 "Name", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool HasColumn(RoomMateDbContext db, string table, string column)
+    {
+        using var command = db.Database.GetDbConnection().CreateCommand();
+
+        command.Transaction =
+            Microsoft.EntityFrameworkCore.Storage
+                .DbContextTransactionExtensions.GetDbTransaction(
+                    db.Database.CurrentTransaction!);
+
+        command.CommandText = $"PRAGMA table_info({table})";
+
+        using var reader = command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            if (reader.GetString(1).Equals(
+                column, StringComparison.OrdinalIgnoreCase))
             {
                 return true;
             }
