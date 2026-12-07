@@ -40,8 +40,10 @@ using (var scope = app.Services.CreateScope())
     if (app.Environment.IsDevelopment())
     {
         DevSeed.AddSampleRoommates(db);
-        AdminSeed.AddAdmin(db);
     }
+
+    // Housing admin account is needed in every environment (FR-10)
+    AdminSeed.AddAdmin(db);
 }
 
 // Configure the HTTP request pipeline.
