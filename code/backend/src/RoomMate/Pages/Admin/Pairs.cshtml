@@ -33,3 +33,30 @@ else
         </tbody>
     </table>
 }
+
+<h3 class="mt-4">Unmatched Students (@Model.UnmatchedStudents.Count)</h3>
+
+@if (Model.UnmatchedStudents.Count == 0)
+{
+    <p>Every student with a profile has a confirmed roommate.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.UnmatchedStudents)
+            {
+                <tr>
+                    <td>@student.Name</td>
+                    <td>@student.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

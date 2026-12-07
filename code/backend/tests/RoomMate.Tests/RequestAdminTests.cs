@@ -92,4 +92,37 @@ public class RequestAdminTests
         Assert.Equal(1, RoommateRequest.CountPendingReceived(db, 2));
         Assert.Equal(0, RoommateRequest.CountPendingReceived(db, 3));
     }
+
+    // give a user a complete profile so they count as a student
+    private static void AddProfile(RoomMateDbContext db, int id){
+        Profile.CreateProfile(db, id, 3, 3, 3, false);
+    }
+
+    [Fact]
+    public void UnmatchedStudents_ExcludesPairedAndUsersWithoutProfile(){
+        using var connection = new SqliteConnection("DataSource=:memory:");
+        using var db = CreateDatabase(connection);
+        for (int i = 1; i <= 5; i++) AddUser(db, i);
+        for (int i = 1; i <= 4; i++) AddProfile(db, i);   // user 5 has no profile (like the admin)
+
+        AddRequest(db, 1, 2, RequestStatus.Accepted);
+        AddRequest(db, 3, 4, RequestStatus.Pending);
+
+        var unmatched = RoommateRequest.GetUnmatchedStudents(db);
+
+        Assert.Equal(new[] { 3, 4 }, unmatched.Select(u => u.UserId));
+    }
+
+    [Fact]
+    public void UnmatchedStudents_EveryonePaired_EmptyList(){
+        using var connection = new SqliteConnection("DataSource=:memory:");
+        using var db = CreateDatabase(connection);
+        AddUser(db, 1);
+        AddUser(db, 2);
+        AddProfile(db, 1);
+        AddProfile(db, 2);
+        AddRequest(db, 2, 1, RequestStatus.Accepted);
+
+        Assert.Empty(RoommateRequest.GetUnmatchedStudents(db));
+    }
 }

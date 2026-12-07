@@ -18,8 +18,11 @@ public class PairsModel : PageModel
 
     public List<RoommateRequest> Pairs { get; set; } = new();
 
+    public List<User> UnmatchedStudents { get; set; } = new();
+
     public void OnGet()
     {
         Pairs = RoommateRequest.GetConfirmedPairs(_db);
+        UnmatchedStudents = RoommateRequest.GetUnmatchedStudents(_db);
     }
 }
