@@ -1,0 +1,62 @@
+@* Housing administrator view of confirmed roommate pairs (FR-10). *@
+@page
+@model RoomMate.Pages.Admin.PairsModel
+
+<h2>Confirmed Roommate Pairs</h2>
+
+@if (Model.Pairs.Count == 0)
+{
+    <p>No confirmed roommate pairs yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student 1</th>
+                <th>Student 2</th>
+                <th>Requested On</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Pairs.Count; i++)
+            {
+                var pair = Model.Pairs[i];
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@pair.Sender?.Name<br /><small class="text-muted">@pair.Sender?.Email</small></td>
+                    <td>@pair.Receiver?.Name<br /><small class="text-muted">@pair.Receiver?.Email</small></td>
+                    <td>@pair.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h3 class="mt-4">Unmatched Students (@Model.UnmatchedStudents.Count)</h3>
+
+@if (Model.UnmatchedStudents.Count == 0)
+{
+    <p>Every student with a profile has a confirmed roommate.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.UnmatchedStudents)
+            {
+                <tr>
+                    <td>@student.Name</td>
+                    <td>@student.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

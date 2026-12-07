@@ -18,6 +18,11 @@ public partial class Profile
     [Range(1, 5)]
     public int NoiseTolerance { get; set; }
 
+    // Social level, 1 = very introverted, 5 = very outgoing
+    // Optional, null means the student skipped it
+    [Range(1, 5)]
+    public int? SocialInteraction { get; set; }
+
     [Required(ErrorMessage = "Please select whether you are a smoker.")]
     public bool? IsSmoker { get; set; }
 

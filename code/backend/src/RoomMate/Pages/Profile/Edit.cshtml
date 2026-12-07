@@ -33,6 +33,22 @@
         </div>
     </div>
 
+    <div class="mb-3">
+        <label>Social Interaction (optional)</label>
+        <select asp-for="SocialInteraction">
+            <option value="">Prefer not to say</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+        <span asp-validation-for="SocialInteraction"></span>
+        <div class="form-text">
+            1 = Very introverted, 3 = In between, 5 = Very outgoing
+        </div>
+    </div>
+
     <label>Are you a smoker?</label>
     <select asp-for="IsSmoker">
         <option value="">Select</option>

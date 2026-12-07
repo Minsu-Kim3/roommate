@@ -37,6 +37,10 @@ public class EditModel : PageModel
     [BindProperty]
     public bool OkWithSmoker { get; set; }
 
+    [BindProperty]
+    [Range(1, 5)]
+    public int? SocialInteraction { get; set; }
+
     public IActionResult OnGet()
     {
         // Get logged-in user's ID
@@ -61,6 +65,7 @@ public class EditModel : PageModel
         NoiseTolerance = profile.NoiseTolerance;
         IsSmoker = profile.IsSmoker;
         OkWithSmoker = profile.OkWithSmoker;
+        SocialInteraction = profile.SocialInteraction;
 
         return Page();
     }
@@ -93,6 +98,7 @@ public class EditModel : PageModel
         profile.NoiseTolerance = NoiseTolerance;
         profile.IsSmoker = IsSmoker;
         profile.OkWithSmoker = OkWithSmoker;
+        profile.SocialInteraction = SocialInteraction;
 
         // Save changes to SQLite
         _db.SaveChanges();
