@@ -27,6 +27,8 @@ public class SearchModel : PageModel{
     public bool ProfileComplete { get; set; }
 
     public List<RoommateMatch> Results { get; set; } = new();
+    [TempData]
+    public string? RequestMessage { get; set; }
 
     public IActionResult OnGet()
     {
@@ -51,5 +53,31 @@ public class SearchModel : PageModel{
 
         Results = RoomMate.Models.Profile.SearchRoommates( _db, userId, MinScore);
         return Page();
+    }
+
+    public IActionResult OnPostSendRequest(int receiverId)
+    {
+        // Get the logged-in user's ID
+        var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdValue, out int senderId))
+        {
+            return Challenge();
+        }
+
+        // Send a roommate request
+        bool success = RoommateRequest.SendRequest(
+            _db, senderId, receiverId);
+
+        if (success)
+        {
+            RequestMessage = "Roommate request sent successfully.";
+        }
+        else
+        {
+            RequestMessage = "Unable to send roommate request.";
+        }
+
+        return RedirectToPage(new { MinScore = MinScore });
     }
 }

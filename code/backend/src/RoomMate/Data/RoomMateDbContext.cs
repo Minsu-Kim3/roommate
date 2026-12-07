@@ -13,6 +13,7 @@ public class RoomMateDbContext : DbContext
     // Database tables
     public DbSet<User> Users => Set<User>();
     public DbSet<Profile> Profiles => Set<Profile>();
+    public DbSet<RoommateRequest> RoommateRequests => Set<RoommateRequest>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -21,5 +22,19 @@ public class RoomMateDbContext : DbContext
             .HasOne(u => u.Profile)
             .WithOne(p => p.User)
             .HasForeignKey<Profile>(p => p.UserId);
+
+        // A user can send multiple requests
+        modelBuilder.Entity<RoommateRequest>()
+            .HasOne(r => r.Sender)
+            .WithMany()
+            .HasForeignKey(r => r.SenderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // A user can receive multiple requests
+        modelBuilder.Entity<RoommateRequest>()
+            .HasOne(r => r.Receiver)
+            .WithMany()
+            .HasForeignKey(r => r.ReceiverId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

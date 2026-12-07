@@ -42,6 +42,7 @@ public partial class Profile
             results.Add(new RoommateMatch
             {
                 UserId = other.UserId,
+                Name = other.User.Name,
                 Email = other.User.Email,
                 Score = score,
                 SleepSchedule = other.SleepSchedule,

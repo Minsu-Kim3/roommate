@@ -5,6 +5,8 @@ public class RoommateMatch
 {
     public int UserId { get; set; }
 
+    public string Name { get; set; } = "";
+
     public string Email { get; set; } = "";
 
     // Compatibility score from 0 to 100

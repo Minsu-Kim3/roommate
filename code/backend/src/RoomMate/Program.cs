@@ -33,6 +33,9 @@ using (var scope = app.Services.CreateScope())
     // Create database tables if they do not exist
     db.Database.EnsureCreated();
 
+    // Update existing database schema
+    DatabaseSchemaUpdater.UpdateSchema(db);
+
     // Add sample students only in development
     if (app.Environment.IsDevelopment())
     {
