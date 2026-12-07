@@ -22,8 +22,8 @@ During Sprint 3, we completed the remaining functional requirements. We added a 
 - Schema changes are applied by DatabaseSchemaUpdater so team members' existing databases keep working without being deleted.
 
 ## Testing
-- Unit tests are written with xUnit. There are [36] test cases. All passed on `main` on [December 7, 2026].
-- New in Sprint 3: 5 preference test cases (`PreferenceTests.cs`) and 4 notification and admin test cases (`RequestAdminTests.cs`).
+- Unit tests are written with xUnit. There are 38 test cases. All passed on `main` on December 7, 2026.
+- New in Sprint 3: 5 preference test cases (`PreferenceTests.cs`) and 6 notification and admin test cases (`RequestAdminTests.cs`).
 - Evidence: ![Test results](tests.png)
 
 ## Unfinished Work

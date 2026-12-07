@@ -5,7 +5,7 @@ Sprint Period: November 4 - December 7, 2026
 * All remaining functional requirements (FR-06 through FR-10) were completed, finishing 10 of 10.
 * Stalled work was reassigned: FR-10 moved from Stockton to Joshua.
 * The project gained Docker support and a GitHub Actions workflow that builds the Docker image.
-* The test suite grew from 27 to [36] test cases.
+* The test suite grew from 27 to 38 test cases.
 
 ## Remaining Challenges
 * The action item to merge 3 days before the deadline was not met. Sprint 3 features were merged the night before the demo.
